@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import Lenis from "lenis";
+import { tourPace } from "@/lib/tourPace";
 
 /** Smooth wheel scrolling for the whole site. Off for visitors who prefer reduced motion. */
 export function useLenis() {
@@ -11,6 +12,7 @@ export function useLenis() {
       duration: 1.1,
       easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), // expo out
       smoothWheel: true,
+      virtualScroll: tourPace(() => lenisRef.current),
     });
     lenisRef.current = lenis;
 

@@ -4,7 +4,7 @@ import { DownloadCTA } from "@/components/DownloadCTA";
 import HeroLogo, { type Stop } from "@/components/home/HeroLogo";
 import Icon from "@/components/kit/Icon";
 import { cn } from "@/lib/utils";
-import { BEATS, STEPS, reached } from "./steps";
+import { BEATS, STEPS, STOPS, reached } from "./steps";
 import StoryPhone from "./StoryPhone";
 
 const clamp = (n: number) => Math.min(Math.max(n, 0), 1);
@@ -126,7 +126,10 @@ const Story = () => {
         </div>
       </div>
 
-      <div ref={track} className="relative h-[640svh]">
+      <div ref={track} id="tour" className="relative h-[640svh]">
+        {STOPS.map((p) => (
+          <i key={p} className="tour-stop" style={{ top: `calc(${p} * (100% - 100svh))` }} aria-hidden />
+        ))}
         <div className="sticky top-0 h-[100svh] overflow-hidden">
           {/* Captions: left of the phone, or above it on small screens */}
           <div className="absolute inset-x-5 top-[84px] z-10 grid text-center text-white lg:inset-y-0 lg:left-[max(1.5rem,calc(50%-600px))] lg:right-auto lg:top-0 lg:w-[min(380px,calc(50vw-220px))] lg:content-center lg:text-left">

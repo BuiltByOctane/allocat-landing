@@ -1,4 +1,4 @@
-import { useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 
 /** Where a sticker leads: a point in the product tour (0 to 1), or a section id. */
 export type Stop = number | string;
@@ -8,10 +8,10 @@ export type Stop = number | string;
  * Large screens: `d`, x as a share of the free half-width, y in % of the logo's width.
  */
 const STICKERS: { name: string; label: string; to: Stop; m: [number, number]; d: [number, number]; tilt: number }[] = [
-  { name: "voice", label: "Voice log", to: 0.1, m: [-1, -37], d: [-0.62, -20], tilt: -7 },
-  { name: "chat", label: "Chat", to: 0.44, m: [1, -37], d: [0.62, -20], tilt: 6 },
-  { name: "bill", label: "Bill log", to: 0.32, m: [-1, -2], d: [-0.98, 12], tilt: 5 },
-  { name: "plan", label: "Planning", to: 0.72, m: [1, -2], d: [0.98, 12], tilt: -5 },
+  { name: "voice", label: "Voice log", to: 0.07, m: [-1, -37], d: [-0.62, -20], tilt: -7 },
+  { name: "chat", label: "Chat", to: 0.515, m: [1, -37], d: [0.62, -20], tilt: 6 },
+  { name: "bill", label: "Bill log", to: 0.405, m: [-1, -2], d: [-0.98, 12], tilt: 5 },
+  { name: "plan", label: "Planning", to: 0.8, m: [1, -2], d: [0.98, 12], tilt: -5 },
   { name: "goals", label: "Goals", to: "wealth", m: [-1, 33], d: [-0.66, 48], tilt: -4 },
   { name: "worth", label: "Net worth", to: "wealth", m: [1, 33], d: [0.66, 48], tilt: 7 },
 ];
@@ -19,12 +19,30 @@ const STICKERS: { name: string; label: string; to: Stop; m: [number, number]; d:
 /** The app icon in 3D. Tap it and the features burst out as stickers; tap a sticker to see that feature. */
 const HeroLogo = ({ onPick }: { onPick: (to: Stop) => void }) => {
   const [open, setOpen] = useState(false);
+  const meow = useRef<HTMLAudioElement>();
+
+  // The app's own cat notification sound, fetched ahead so it plays the moment the logo is tapped.
+  useEffect(() => {
+    const sound = new Audio("/sounds/meow.mp3");
+    sound.preload = "auto";
+    sound.volume = 0.6;
+    meow.current = sound;
+    return () => sound.pause();
+  }, []);
+
+  const tap = () => {
+    setOpen(!open);
+    const sound = meow.current;
+    if (!sound) return;
+    sound.currentTime = 0;
+    sound.play().catch(() => {}); // blocked or unsupported: the stickers still open
+  };
 
   return (
     <div className="hero-logo relative z-10 -mt-[8px] w-[min(74vw,300px,32svh)] md:-mt-[16px] xl:-mt-[38px] md:w-[min(400px,39svh)]" data-open={open}>
       <button
         type="button"
-        onClick={() => setOpen(!open)}
+        onClick={tap}
         aria-expanded={open}
         aria-controls="hero-stickers"
         aria-label={open ? "Hide the features" : "Show what AlloCat does"}

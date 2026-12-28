@@ -371,6 +371,24 @@
     }
   }
 
+  /* Touch screens: a flick through the tour ends on the next stop. Wheels are paced in lib/tourPace.ts. */
+  .tour-stop {
+    position: absolute;
+    left: 0;
+    width: 1px;
+    height: 1px;
+    pointer-events: none;
+  }
+  @media (hover: none) and (pointer: coarse) {
+    html {
+      scroll-snap-type: y proximity;
+    }
+    .tour-stop {
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+    }
+  }
+
   /* The story's phone: drawn at 340 x 690, scaled to the height it gets. */
   .story-phone {
     --s: 0.98;

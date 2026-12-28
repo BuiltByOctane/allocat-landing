@@ -32,5 +32,8 @@ export const BEATS = [
   { from: 0.83, title: "Bank SMS? Already in.", body: "UPI and card spends show up by themselves. Free, on Android." },
 ];
 
+/** Where scrolling comes to rest: each caption's last screen, so its whole story has played. The first is the opening line. */
+export const STOPS = [0.07, 0.232, 0.405, 0.515, 0.68, 0.8, 0.95];
+
 /** Index of the last entry whose start has been reached; -1 before the first. */
 export const reached = (starts: number[], p: number) => starts.reduce((found, at, i) => (p >= at ? i : found), -1);
