@@ -1,6 +1,6 @@
 import { useId, useState, type FormEvent } from "react";
 import { Check, Loader2 } from "lucide-react";
-import { PillButton } from "@/components/neo/PillButton";
+import { Capsule } from "@/components/kit/Capsule";
 import { cn } from "@/lib/utils";
 import { track } from "@/lib/track";
 import {
@@ -51,12 +51,12 @@ const WaitlistForm = ({ source, className }: { source: WaitlistSource; className
   if (status === "done") {
     return (
       <div className={cn("flex flex-col items-center gap-3 py-4 text-center", className)} role="status">
-        <span className="flex h-11 w-11 items-center justify-center rounded-full bg-accent text-accent-ink">
+        <span className="flex h-11 w-11 items-center justify-center rounded-full bg-positive text-white">
           <Check className="h-5 w-5" />
         </span>
-        <p className="t-heading text-foreground">You're on the list.</p>
-        <p className="t-body text-muted-foreground">
-          We'll email you when auto-tracking lands on iPhone.
+        <p className="t-title text-foreground">You're on the list.</p>
+        <p className="t-subhead text-muted-foreground">
+          We'll email you when the iPhone app is ready.
         </p>
       </div>
     );
@@ -65,7 +65,7 @@ const WaitlistForm = ({ source, className }: { source: WaitlistSource; className
   return (
     <form onSubmit={onSubmit} className={cn("flex flex-col gap-4 text-left", className)} noValidate>
       <div className="flex flex-col gap-2">
-        <label htmlFor={`${id}-email`} className="text-[13px] font-bold text-foreground">
+        <label htmlFor={`${id}-email`} className="t-footnote font-semibold text-muted-foreground">
           Email
         </label>
         <input
@@ -77,22 +77,22 @@ const WaitlistForm = ({ source, className }: { source: WaitlistSource; className
           placeholder="you@example.com"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          className="min-h-[48px] rounded-tile border border-border bg-background px-4 text-[15px] text-foreground placeholder:text-muted-foreground focus:border-foreground/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="min-h-[50px] rounded-control border-0 bg-muted px-4 text-[17px] text-foreground placeholder:text-muted-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         />
       </div>
 
       <fieldset className="flex flex-col gap-2">
-        <legend className="mb-2 text-[13px] font-bold text-foreground">
+        <legend className="t-footnote mb-2 font-semibold text-muted-foreground">
           How would you like AlloCat on iPhone?
         </legend>
         {PREFERENCE_OPTIONS.map((o) => (
           <label
             key={o.value}
             className={cn(
-              "flex min-h-[48px] cursor-pointer items-center gap-3 rounded-tile border px-4 py-2.5 text-[14px] transition-colors",
+              "pressable flex min-h-[50px] cursor-pointer items-center gap-3 rounded-control px-4 py-2.5 text-[15px] transition-colors",
               preference === o.value
-                ? "border-foreground bg-card font-semibold text-foreground"
-                : "border-border bg-background text-muted-foreground hover:border-foreground/30",
+                ? "bg-brand-tint font-semibold text-foreground ring-2 ring-brand"
+                : "bg-muted text-soft hover:bg-fill-strong",
             )}
           >
             <input
@@ -101,7 +101,7 @@ const WaitlistForm = ({ source, className }: { source: WaitlistSource; className
               value={o.value}
               checked={preference === o.value}
               onChange={() => setPreference(o.value)}
-              className="h-4 w-4 accent-[hsl(var(--accent-strong))]"
+              className="h-4 w-4 accent-[hsl(var(--brand))]"
             />
             {o.label}
           </label>
@@ -126,10 +126,10 @@ const WaitlistForm = ({ source, className }: { source: WaitlistSource; className
         </p>
       )}
 
-      <PillButton type="submit" variant="lime" size="lg" disabled={status === "submitting"}>
+      <Capsule type="submit" variant="primary" size="lg" disabled={status === "submitting"}>
         {status === "submitting" ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
-        Join the iOS waitlist
-      </PillButton>
+        Join the waitlist
+      </Capsule>
       <p className="text-center text-[12px] text-muted-foreground">One email when it launches. No spam.</p>
     </form>
   );

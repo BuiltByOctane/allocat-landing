@@ -5,7 +5,7 @@
  * anyone who reads the page actually goes to the Play Store. This sends the
  * minimum needed to answer that: an event name, a coarse platform, the path and
  * the referrer. No cookies, no ids, no third-party script, nothing that can be
- * joined back to a person — the receiving endpoint (allocat-web /api/track)
+ * joined back to a person, the receiving endpoint (allocat-web /api/track)
  * reduces the referrer to a hostname and never stores an IP.
  *
  * Beacons are strictly fire-and-forget: every failure path is a silent no-op, and
@@ -67,7 +67,7 @@ export function trackPageViewOnce(): void {
     if (sessionStorage.getItem(SESSION_KEY)) return;
     sessionStorage.setItem(SESSION_KEY, "1");
   } catch {
-    // Private mode / storage blocked — still worth counting the view.
+    // Private mode / storage blocked, still worth counting the view.
   }
   track("page_view");
 }

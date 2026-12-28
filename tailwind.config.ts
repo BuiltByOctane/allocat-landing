@@ -1,90 +1,77 @@
 import type { Config } from "tailwindcss";
 
+// Tokens live in src/index.css and mirror the app's v2 kit (allocat-design/styles.css).
 export default {
   darkMode: ["class"],
-  content: ["./pages/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}", "./app/**/*.{ts,tsx}", "./src/**/*.{ts,tsx}"],
+  content: ["./index.html", "./src/**/*.{ts,tsx}"],
   prefix: "",
   theme: {
     container: {
       center: true,
-      padding: "2rem",
-      screens: {
-        "2xl": "1400px",
-      },
+      padding: "1.5rem",
+      screens: { "2xl": "1200px" },
     },
     extend: {
       fontFamily: {
-        sans: ["Hanken Grotesk", "system-ui", "sans-serif"],
-        display: ["Bricolage Grotesque", "sans-serif"],
-        mono: ["JetBrains Mono", "monospace"],
-        body: ["Hanken Grotesk", "sans-serif"], // legacy alias
+        sans: ["var(--font-sans)"],
+        display: ["var(--font-display)"],
+        // the allocat wordmark
+        brand: ['"Bricolage Grotesque"', "var(--font-sans)"],
       },
       colors: {
-        // ── core (HSL) ──
-        background: "hsl(var(--background))",
-        foreground: "hsl(var(--foreground))",
-        "muted-foreground": "hsl(var(--muted-foreground))",
+        background: "hsl(var(--background) / <alpha-value>)",
+        foreground: "hsl(var(--foreground) / <alpha-value>)",
         primary: {
-          DEFAULT: "hsl(var(--primary))",
-          foreground: "hsl(var(--primary-foreground))",
+          DEFAULT: "hsl(var(--primary) / <alpha-value>)",
+          foreground: "hsl(var(--primary-foreground) / <alpha-value>)",
         },
         secondary: {
-          DEFAULT: "hsl(var(--secondary))",
-          foreground: "hsl(var(--secondary-foreground))",
+          DEFAULT: "hsl(var(--secondary) / <alpha-value>)",
+          foreground: "hsl(var(--secondary-foreground) / <alpha-value>)",
         },
         destructive: {
-          DEFAULT: "hsl(var(--destructive))",
-          foreground: "hsl(var(--destructive-foreground))",
-        },
-        accent: {
-          DEFAULT: "hsl(var(--accent-color))",
-          strong: "hsl(var(--accent-strong))",
-          ink: "hsl(var(--accent-ink))",
-          foreground: "hsl(var(--accent-foreground))",
+          DEFAULT: "hsl(var(--destructive) / <alpha-value>)",
+          foreground: "hsl(var(--destructive-foreground) / <alpha-value>)",
         },
         popover: {
-          DEFAULT: "hsl(var(--popover))",
-          foreground: "hsl(var(--popover-foreground))",
+          DEFAULT: "hsl(var(--popover) / <alpha-value>)",
+          foreground: "hsl(var(--popover-foreground) / <alpha-value>)",
         },
         card: {
-          DEFAULT: "hsl(var(--card))",
-          foreground: "hsl(var(--card-foreground))",
+          DEFAULT: "hsl(var(--card) / <alpha-value>)",
+          foreground: "hsl(var(--card-foreground) / <alpha-value>)",
         },
-        ring: "hsl(var(--ring))",
+        brand: "hsl(var(--brand) / <alpha-value>)",
+        link: "hsl(var(--link) / <alpha-value>)",
+        positive: "hsl(var(--positive) / <alpha-value>)",
+        warning: "hsl(var(--warning) / <alpha-value>)",
+        gold: "hsl(var(--gold) / <alpha-value>)",
+        ring: "hsl(var(--ring) / <alpha-value>)",
 
-        // ── semantic (HSL) ──
-        pos: "hsl(var(--pos))",
-        neg: "hsl(var(--neg))",
-        warn: "hsl(var(--warn))",
-        info: "hsl(var(--info))",
-
-        // ── raw surfaces (carry alpha) ──
+        // raw (carry their own alpha)
+        "muted-foreground": "var(--muted-foreground)",
+        soft: "var(--text-soft)",
         border: "var(--border)",
+        separator: "var(--separator)",
         input: "var(--input)",
         muted: "var(--muted)",
-        tile: "var(--tile)",
-        chip: "var(--chip)",
-        pill: {
-          DEFAULT: "var(--pill)",
-          foreground: "var(--pill-foreground)",
-        },
-
-        // ── legacy aliases (old monochrome class names → new tokens) ──
-        bg: "hsl(var(--background))",
-        surface: "hsl(var(--card))",
-        "text-primary": "hsl(var(--foreground))",
-        stroke: "var(--border)",
+        "fill-strong": "var(--fill-strong)",
+        "brand-tint": "var(--brand-tint)",
       },
       borderRadius: {
-        card: "var(--radius-card)",
-        stat: "var(--radius-stat)",
-        sheet: "var(--radius-sheet)",
-        pill: "var(--radius-pill)",
-        tile: "var(--radius-tile)",
-        nav: "var(--radius-nav)",
+        card: "var(--r-card)",
+        list: "var(--r-list)",
+        control: "var(--r-control)",
+        tile: "var(--r-tile)",
+        sheet: "var(--r-sheet)",
+        pill: "999px",
         lg: "var(--radius)",
         md: "calc(var(--radius) - 2px)",
         sm: "calc(var(--radius) - 4px)",
+      },
+      transitionTimingFunction: {
+        spring: "var(--ease-spring)",
+        "ios-out": "var(--ease-out)",
       },
       keyframes: {
         "accordion-down": {
@@ -95,20 +82,10 @@ export default {
           from: { height: "var(--radix-accordion-content-height)" },
           to: { height: "0" },
         },
-        "fade-in": {
-          "0%": { opacity: "0", transform: "translateY(10px)" },
-          "100%": { opacity: "1", transform: "translateY(0)" },
-        },
-        "scale-in": {
-          "0%": { transform: "scale(0.95)", opacity: "0" },
-          "100%": { transform: "scale(1)", opacity: "1" },
-        },
       },
       animation: {
-        "accordion-down": "accordion-down 0.2s ease-out",
-        "accordion-up": "accordion-up 0.2s ease-out",
-        "fade-in": "fade-in 0.3s ease-out",
-        "scale-in": "scale-in 0.2s ease-out",
+        "accordion-down": "accordion-down 0.25s var(--ease-out)",
+        "accordion-up": "accordion-up 0.2s var(--ease-out)",
       },
     },
   },

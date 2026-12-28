@@ -3,99 +3,105 @@
 @tailwind utilities;
 
 /* ============================================================
-   AlloCat — Neo · Lime design tokens (mirrors the app)
-   Light defaults in :root, dark override in .dark (next-themes class strategy).
-   Solid colors are HSL triples consumed via hsl(var(--x)).
-   Translucent surfaces (border/muted/tile/chip in dark) are raw values
-   consumed via var(--x) — alpha would be lost through hsl().
+   AlloCat v2: iOS blue design tokens (mirrors allocat-web app/kit/tokens.css).
+   <html> is light. `.paper` is the app's own ground (used inside the demo phones),
+   `.ink` turns a section dark.
+   Cards are solid here, not glass: the user found glass over scenery too much.
+   Solid colours are HSL triples consumed via hsl(var(--x)); translucent
+   surfaces are raw values consumed via var(--x) as alpha would be lost through hsl().
    ============================================================ */
 @layer base {
-  :root {
-    /* fonts */
-    --font-sans: 'Hanken Grotesk', system-ui, sans-serif;
-    --font-display: 'Bricolage Grotesque', var(--font-sans);
-    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
-    --font-body: var(--font-sans); /* legacy alias */
+  :root,
+  .paper {
+    /* fonts: brand display for titles, system font for everything else */
+    --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI", "Inter",
+      sans-serif;
+    --font-display: "Figtree", var(--font-sans);
 
-    /* LIGHT — solids (HSL) */
-    --background: 240 4% 94%;        /* #efeff0 */
-    --foreground: 240 6% 7%;         /* #111113 */
-    --card: 0 0% 100%;               /* #ffffff */
-    --card-foreground: 240 6% 7%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 240 6% 7%;
-    --primary: 240 6% 7%;            /* #111113 */
+    /* LIGHT: solids (HSL) */
+    --background: 240 24% 96%; /* #f2f2f7 */
+    --foreground: 0 0% 0%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 0%;
+    --popover: 240 24% 96%;
+    --popover-foreground: 0 0% 0%;
+    --primary: 211 100% 50%; /* #007aff */
     --primary-foreground: 0 0% 100%;
-    --secondary: 240 6% 96%;
-    --secondary-foreground: 240 6% 7%;
-    --muted-foreground: 240 3% 57%;  /* #8e8e94 */
-    --accent-color: 75 82% 62%;      /* #c6ee4d  (lime, shadcn "accent") */
-    --accent-strong: 77 67% 51%;     /* #a7d62e */
-    --accent-ink: 72 74% 15%;        /* #37420a */
-    --accent-foreground: 72 74% 15%; /* dark olive ink on lime */
-    --destructive: 9 73% 59%;        /* = neg */
+    --secondary: 240 24% 96%;
+    --secondary-foreground: 0 0% 0%;
+    --brand: 211 100% 50%;
+    --link: 211 100% 50%;
+    --destructive: 3 100% 59%; /* #ff3b30 */
     --destructive-foreground: 0 0% 100%;
-    --ring: 77 67% 51%;              /* accent-strong */
+    --positive: 135 59% 49%; /* #34c759 */
+    --warning: 35 100% 50%; /* #ff9500 */
+    --gold: 36 72% 42%;
+    --ring: 211 100% 50%;
 
-    /* semantic */
-    --pos: 150 32% 36%;   /* #3f7a5c */
-    --neg: 9 73% 59%;     /* #e5604a */
-    --warn: 41 65% 36%;   /* #9a7320 */
-    --info: 210 26% 41%;  /* #4e6a85 */
+    /* LIGHT: raw surfaces */
+    --muted-foreground: rgba(60, 60, 67, 0.8);
+    --text-soft: rgba(60, 60, 67, 0.92);
+    --border: rgba(60, 60, 67, 0.14);
+    --separator: rgba(60, 60, 67, 0.16);
+    --input: rgba(60, 60, 67, 0.16);
+    --muted: rgba(118, 118, 128, 0.12);
+    --fill-strong: rgba(118, 118, 128, 0.2);
+    --raised: #ffffff;
+    --brand-tint: rgba(0, 122, 255, 0.14);
+    --screen-glow: rgba(0, 122, 255, 0.14);
+    --card-shadow: 0 1px 2px rgba(20, 60, 120, 0.05), 0 18px 40px -24px rgba(20, 60, 120, 0.28);
+    --card-edge: rgba(20, 60, 120, 0.06);
 
-    /* LIGHT — raw surfaces */
-    --border: #ececec;
-    --input: #ececec;
-    --muted: #f3f3f4;
-    --tile: #f3f3f4;
-    --chip: #ffffff;
-    --pill: #111113;
-    --pill-foreground: #ffffff;
-    --dock: rgba(255, 255, 255, 0.7);
-
-    /* radii (mirrors app @theme) */
-    --radius-card: 26px;
-    --radius-stat: 24px;
-    --radius-sheet: 28px;
-    --radius-pill: 999px;
-    --radius-tile: 11px;
-    --radius-nav: 30px;
-    --radius: 0.75rem; /* legacy shadcn */
+    /* shape + motion (iOS) */
+    --r-card: 24px;
+    --r-list: 20px;
+    --r-control: 14px;
+    --r-tile: 10px;
+    --r-sheet: 38px;
+    --radius: 14px; /* shadcn */
+    --ease-spring: cubic-bezier(0.32, 1.2, 0.5, 1);
+    --ease-out: cubic-bezier(0.2, 0.9, 0.3, 1);
   }
 
-  .dark {
-    --background: 240 9% 6%;          /* #0f0f12 */
-    --foreground: 240 13% 95%;        /* #f2f2f5 */
-    --card: 240 9% 11%;               /* #1a1a1f */
-    --card-foreground: 240 13% 95%;
-    --popover: 240 9% 11%;
-    --popover-foreground: 240 13% 95%;
-    --primary: 240 13% 95%;
-    --primary-foreground: 240 9% 6%;
-    --secondary: 240 8% 16%;
-    --secondary-foreground: 240 13% 95%;
-    --muted-foreground: 240 4% 57%;   /* #8c8c95 */
-    --accent-color: 75 82% 62%;       /* lime stays constant */
-    --accent-strong: 79 78% 60%;      /* #b6e84a */
-    --accent-ink: 76 53% 8%;          /* #1b210a */
-    --accent-foreground: 76 53% 8%;
-    --destructive: 9 100% 70%;
-    --destructive-foreground: 240 9% 6%;
-    --ring: 79 78% 60%;
+  /* The app's own title font, inside the demo phone. */
+  .paper {
+    --font-display: "Bricolage Grotesque", var(--font-sans);
+    font-family: var(--font-sans);
+  }
 
-    --pos: 150 28% 56%;   /* #6fae8f */
-    --neg: 9 100% 70%;    /* #ff7e66 */
-    --warn: 37 55% 64%;   /* #d6b072 */
-    --info: 209 30% 65%;  /* #8aa6c0 */
+  .dark,
+  .ink {
+    --background: 0 0% 0%;
+    --foreground: 0 0% 100%;
+    --card: 240 3% 11%; /* #1c1c1e */
+    --card-foreground: 0 0% 100%;
+    --popover: 240 3% 11%;
+    --popover-foreground: 0 0% 100%;
+    --primary: 210 100% 52%; /* #0a84ff */
+    --primary-foreground: 0 0% 100%;
+    --secondary: 240 3% 11%;
+    --secondary-foreground: 0 0% 100%;
+    --brand: 210 100% 52%;
+    --link: 211 100% 71%; /* #6cb6ff */
+    --destructive: 3 100% 61%; /* #ff453a */
+    --destructive-foreground: 0 0% 100%;
+    --positive: 135 64% 50%; /* #30d158 */
+    --warning: 35 100% 52%;
+    --gold: 43 100% 71%; /* #ffd66b */
+    --ring: 210 100% 52%;
 
-    --border: rgba(255, 255, 255, 0.10);
+    --muted-foreground: rgba(235, 235, 245, 0.78);
+    --text-soft: rgba(235, 235, 245, 0.92);
+    --border: rgba(255, 255, 255, 0.1);
+    --separator: rgba(255, 255, 255, 0.1);
     --input: rgba(255, 255, 255, 0.14);
-    --muted: rgba(255, 255, 255, 0.07);
-    --tile: rgba(255, 255, 255, 0.07);
-    --chip: rgba(255, 255, 255, 0.08);
-    --pill: #0a0a0c;
-    --pill-foreground: #ffffff;
-    --dock: rgba(20, 20, 24, 0.6);
+    --muted: rgba(118, 118, 128, 0.24);
+    --fill-strong: rgba(118, 118, 128, 0.36);
+    --raised: rgba(255, 255, 255, 0.2);
+    --brand-tint: rgba(10, 132, 255, 0.24);
+    --screen-glow: rgba(10, 132, 255, 0.24);
+    --card-shadow: none;
+    --card-edge: rgba(255, 255, 255, 0.08);
   }
 }
 
@@ -103,181 +109,323 @@
   * {
     @apply border-border;
   }
-  body {
-    font-family: var(--font-sans);
-    @apply bg-background text-foreground antialiased;
-  }
   html {
     scroll-behavior: auto; /* Lenis handles smooth scroll */
   }
-  /* Keep anchored section headings clear of the fixed nav */
-  section[id] {
-    scroll-margin-top: 6rem;
+  body {
+    font-family: "Figtree", var(--font-sans);
+    letter-spacing: -0.01em;
+    background: #0c6bdc; /* the sky's middle, for overscroll; Sky.tsx paints the rest */
+    @apply text-foreground antialiased;
+  }
+  ::selection {
+    background: var(--brand-tint);
   }
 }
 
 /* ============================================================
-   Type scale — mirrors the app's globals.css utilities
+   Type scale: iOS roles, display font on titles only (see allocat-design/KIT.md)
    ============================================================ */
 @layer components {
-  .t-display-hero {
+  .t-hero {
     font-family: var(--font-display);
-    font-size: clamp(44px, 12vw, 92px);
-    line-height: 0.95;
-    letter-spacing: -0.03em;
-    font-weight: 700;
+    font-size: clamp(56px, 8.2vw, 116px);
+    line-height: 0.94;
+    letter-spacing: -0.055em;
+    font-weight: 500;
   }
-  .t-display-lg {
+  .t-display {
     font-family: var(--font-display);
-    font-size: clamp(34px, 6vw, 52px);
-    line-height: 1;
-    letter-spacing: -0.025em;
-    font-weight: 700;
-  }
-  .t-display-md {
-    font-family: var(--font-display);
-    font-size: clamp(28px, 4vw, 40px);
-    line-height: 1.05;
-    letter-spacing: -0.02em;
-    font-weight: 700;
+    font-size: clamp(34px, 5vw, 60px);
+    line-height: 1.02;
+    letter-spacing: -0.045em;
+    font-weight: 500;
   }
   .t-title {
     font-family: var(--font-display);
     font-size: 22px;
-    line-height: 1.1;
-    letter-spacing: -0.027em;
+    line-height: 1.15;
+    letter-spacing: -0.025em;
     font-weight: 700;
   }
-  .t-heading {
-    font-family: var(--font-sans);
+  .t-headline {
     font-size: 17px;
-    line-height: 1.3;
-    letter-spacing: -0.01em;
-    font-weight: 700;
+    line-height: 22px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
   }
   .t-body {
-    font-family: var(--font-sans);
+    font-size: 17px;
+    line-height: 1.5;
+    letter-spacing: -0.015em;
+  }
+  .t-subhead {
     font-size: 15px;
-    line-height: 1.6;
+    line-height: 20px;
+    letter-spacing: -0.01em;
   }
-  .t-label {
-    font-family: var(--font-sans);
-    font-size: 10px;
+  .t-footnote {
+    font-size: 13px;
+    line-height: 18px;
+  }
+  .t-figure {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.04em;
     line-height: 1;
-    letter-spacing: 0.08em;
+  }
+  /* Small caps-style eyebrow, the kit's .section-caption */
+  .t-caption {
+    font-size: 13px;
+    line-height: 18px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
     text-transform: uppercase;
-    font-weight: 700;
+    color: var(--muted-foreground);
   }
-  /* Story type moments */
-  .day-numeral {
-    font-family: var(--font-display);
-    font-size: clamp(64px, 9vw, 104px);
+
+  /* The one card surface: solid white (paper) or iOS grey (ink). */
+  .surface {
+    background: hsl(var(--card));
+    border: 1px solid var(--card-edge);
+    box-shadow: var(--card-shadow);
+  }
+  /* Small controls on top of a scene photo: solid night blue, no blur. */
+  .on-photo {
+    background: #0c1c44;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+  }
+  /* The floating nav once scrolled; reads over both paper and ink. */
+  .nav-bar {
+    background: #131316;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  /* Section grounds, with the app's two faint blue glows (clear of the edges, so sections join without a seam). */
+  .paper,
+  .ink {
+    color: hsl(var(--foreground));
+    background:
+      radial-gradient(42% 38% at 100% 40%, var(--screen-glow), transparent 100%),
+      radial-gradient(38% 34% at 0% 64%, var(--screen-glow), transparent 100%),
+      hsl(var(--background));
+  }
+
+  /* Hero headline: a slim italic serif line leaning on a plain one, set tight enough to touch. */
+  .hero-title {
+    font-size: clamp(46px, 13.2vw, 72px);
     line-height: 0.8;
-    letter-spacing: -0.05em;
-    font-weight: 800;
-    font-variant-numeric: tabular-nums;
-    color: hsl(var(--accent-color));
+    letter-spacing: -0.055em;
+    font-weight: 500;
   }
-  .hero-figure {
-    font-family: var(--font-display);
-    font-size: clamp(64px, 15vw, 176px);
-    line-height: 0.88;
-    letter-spacing: -0.045em;
-    font-weight: 800;
-    font-variant-numeric: tabular-nums;
+  .hero-title > span {
+    display: block;
+    white-space: nowrap;
   }
-  .question-type {
-    font-family: var(--font-display);
-    font-size: clamp(48px, 10vw, 128px);
-    line-height: 0.92;
-    letter-spacing: -0.04em;
-    font-weight: 800;
+  .hero-title > .serif {
+    font: italic 400 1.2em/0.8 "Instrument Serif", Georgia, serif;
+    letter-spacing: -0.035em;
   }
-  .figure {
-    font-family: var(--font-sans);
-    font-weight: 700;
-    font-variant-numeric: tabular-nums;
-    letter-spacing: -0.04em;
-    line-height: 0.95;
+  @media (min-width: 768px) {
+    .hero-title {
+      font-size: clamp(88px, min(8.4vw, 15.5svh), 132px);
+    }
+  }
+
+  /* Headline that melts into the sky, behind the cards. */
+  .fade-down {
+    color: transparent;
+    background: linear-gradient(180deg, #fff 45%, rgba(255, 255, 255, 0.62) 96%);
+    -webkit-background-clip: text;
+    background-clip: text;
+  }
+  /* The hero's logo drops in once, then floats. Tapped, it shrinks and its stickers burst out from behind it. */
+  .hero-logo {
+    container-type: inline-size;
+    animation: logo-in 1s var(--ease-out) backwards;
+  }
+  /* On a first visit the intro (index.html) covers the page: drop in as it lifts. */
+  html:not(.intro-seen) .hero-logo {
+    animation-delay: 0.95s;
+  }
+  html:not(.intro-seen) .hero-title > span {
+    animation: line-in 0.8s var(--ease-out) 0.9s backwards;
+  }
+  html:not(.intro-seen) .hero-title > span + span {
+    animation-delay: 0.98s;
+  }
+  @keyframes line-in {
+    from {
+      transform: translateY(36px);
+      opacity: 0;
+    }
+  }
+  .hero-mark {
+    transition: transform 0.6s cubic-bezier(0.34, 1.5, 0.5, 1);
+  }
+  .hero-mark:active {
+    transform: scale(0.94);
+  }
+  .hero-mark img {
+    animation: logo-float 7s ease-in-out 1s infinite alternate;
+    will-change: transform;
+  }
+  .hero-hint {
+    transform: rotate(8deg);
+    transition: opacity 0.2s, transform 0.3s var(--ease-out);
+  }
+  .hero-sticker {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 22cqw;
+    margin: -12cqw 0 0 -11cqw;
+    opacity: 0;
+    visibility: hidden;
+    transform: scale(0.2);
+    transition: transform 0.45s var(--ease-out), opacity 0.25s 0.12s, visibility 0s 0.45s;
+  }
+  [data-open="true"] .hero-mark {
+    transform: scale(0.6);
+  }
+  [data-open="true"] .hero-hint {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  [data-open="true"] .hero-sticker {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(calc(var(--mx) * min(var(--reach, 52cqw), 50vw - 48px)), calc(var(--my) * 1cqw)) rotate(var(--tilt));
+    transition: transform 0.75s cubic-bezier(0.34, 1.5, 0.5, 1) calc(var(--i) * 45ms), opacity 0.15s calc(var(--i) * 45ms), visibility 0s;
+  }
+  @media (min-width: 768px) {
+    .hero-sticker {
+      --reach: 67cqw;
+    }
+  }
+  @media (min-width: 1024px) {
+    .hero-sticker {
+      width: 118px;
+      margin: -72px 0 0 -59px;
+    }
+    [data-open="true"] .hero-mark {
+      transform: scale(0.88);
+    }
+    [data-open="true"] .hero-sticker {
+      transform: translate(calc(var(--dx) * min(50vw - 90px, 600px)), calc(var(--dy) * 1cqw)) rotate(var(--tilt));
+    }
+  }
+  @keyframes logo-in {
+    from {
+      transform: translateY(120px) scale(0.86) rotate(-10deg);
+      opacity: 0;
+    }
+  }
+  @keyframes logo-float {
+    to {
+      transform: translateY(-14px) rotate(2deg);
+    }
+  }
+  /* Kites, balloons and coins hang in the wind (Drift.tsx). */
+  .drift {
+    visibility: hidden;
+  }
+  .drift[data-seen="true"] {
+    visibility: visible;
+    will-change: transform;
+  }
+  .drift-sway {
+    animation: drift-sway 6s ease-in-out infinite alternate paused;
+  }
+  [data-seen="true"] > .drift-sway {
+    animation-play-state: running;
+  }
+  @keyframes drift-sway {
+    from {
+      transform: translateY(-5px) rotate(-2.5deg);
+    }
+    to {
+      transform: translateY(5px) rotate(2.5deg);
+    }
+  }
+  .cloud-drift {
+    animation: cloud-drift 34s ease-in-out infinite alternate;
+  }
+  @keyframes cloud-drift {
+    to {
+      transform: translate3d(2.5%, -1.5%, 0);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hero-logo,
+    html:not(.intro-seen) .hero-title > span,
+    .hero-mark img,
+    .drift-sway,
+    .cloud-drift {
+      animation: none;
+    }
+    .hero-mark,
+    .hero-hint,
+    .hero-logo .hero-sticker {
+      transition: none;
+    }
+  }
+
+  /* The story's phone: drawn at 340 x 690, scaled to the height it gets. */
+  .story-phone {
+    --s: 0.98;
+    top: calc(50% + 32px);
+    transform: translate(-50%, -50%) scale(var(--s));
+  }
+  @media (max-height: 820px) {
+    .story-phone {
+      --s: 0.88;
+    }
+  }
+  @media (max-height: 720px) {
+    .story-phone {
+      --s: 0.78;
+    }
+  }
+  /* Phones: under the caption, running off the bottom edge. */
+  @media (max-width: 1023px) {
+    .story-phone {
+      --s: 0.88;
+      top: 216px;
+      transform-origin: 50% 0;
+      transform: translate(-50%, 0) scale(var(--s));
+    }
+  }
+  @media (max-width: 1023px) and (max-height: 740px) {
+    .story-phone {
+      --s: 0.74;
+      top: 200px;
+    }
+  }
+
+  @media (min-width: 640px) and (max-width: 1023px) and (min-height: 1000px) {
+    .story-phone {
+      --s: 1.2;
+    }
+  }
+
+  /* iOS press feedback */
+  .pressable {
+    transition: transform 0.35s var(--ease-spring), background-color 0.2s, opacity 0.2s;
+  }
+  .pressable:active {
+    transform: scale(0.97);
   }
 }
 
-/* Lime → accent-strong sweep, used sparingly */
-.gradient-text {
-  background-image: linear-gradient(
-    90deg,
-    hsl(var(--accent-color)) 0%,
-    hsl(var(--accent-strong)) 100%
-  );
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  color: transparent;
+/* Navbar glass. The backdrop is dimmed as well as blurred, so white labels stay readable over white cards. */
+.nav-glass {
+  border: 1px solid rgb(255 255 255 / 0.32);
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.2), rgb(255 255 255 / 0.03) 45%), rgb(26 104 226 / 0.5);
+  -webkit-backdrop-filter: blur(18px) saturate(1.7) brightness(0.45);
+  backdrop-filter: blur(18px) saturate(1.7) brightness(0.45);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.4), 0 14px 34px -18px rgb(0 20 80 / 0.6);
 }
-
-/* Signature faint cat-paw watermark for lime surfaces */
-.wordmark-watermark {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='%2337420a'%3E%3Cellipse cx='48' cy='62' rx='17' ry='14'/%3E%3Ccircle cx='27' cy='42' r='7.5'/%3E%3Ccircle cx='42' cy='31' r='8'/%3E%3Ccircle cx='58' cy='31' r='8'/%3E%3Ccircle cx='69' cy='44' r='7.5'/%3E%3C/g%3E%3C/svg%3E");
-  background-size: 96px 96px;
-  opacity: 0.07;
-}
-
-/* Glass dock effect for the floating nav (mirrors app .glass-dock) */
-.glass-dock {
-  background: var(--dock);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
-}
-
-/* ============================================================
-   Custom keyframes (retained from the original landing)
-   ============================================================ */
-@keyframes scroll-down {
-  0%   { transform: translateY(-100%); opacity: 0; }
-  30%  { opacity: 1; }
-  70%  { opacity: 1; }
-  100% { transform: translateY(200%); opacity: 0; }
-}
-
-@keyframes role-fade-in {
-  0%   { opacity: 0; transform: translateY(8px); }
-  100% { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes float {
-  0%, 100% { transform: translateY(0px); }
-  50%       { transform: translateY(-10px); }
-}
-
-@keyframes pulse-ring {
-  0%   { transform: scale(1); opacity: 0.5; }
-  100% { transform: scale(1.5); opacity: 0; }
-}
-
-@keyframes shimmer {
-  0%   { background-position: -200% 0; }
-  100% { background-position: 200% 0; }
-}
-
-@keyframes marquee {
-  0%   { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
-}
-
-.animate-scroll-down {
-  animation: scroll-down 1.5s ease-in-out infinite;
-}
-
-.animate-role-fade-in {
-  animation: role-fade-in 0.4s ease-out;
-}
-
-.animate-float {
-  animation: float 3s ease-in-out infinite;
-}
-
-.animate-shimmer {
-  background-size: 200% 100%;
-  animation: shimmer 2s linear infinite;
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .nav-glass { background: #1b74df; }
 }

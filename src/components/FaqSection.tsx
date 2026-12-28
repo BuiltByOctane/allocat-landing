@@ -1,81 +1,74 @@
-import { useRef } from "react";
 import { motion } from "framer-motion";
+import { Plus } from "lucide-react";
+import * as AccordionPrimitive from "@radix-ui/react-accordion";
 import { fadeUp } from "@/lib/motionVariants";
-import { useBeat } from "@/components/story/StoryContext";
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
 
-const faqs = [
+const FAQS = [
   {
-    q: "Is it really free?",
-    a: "Yes, all of it. Budgets, goals, assets, debts, reports, SMS auto-tracking and AlloCat AI are available on every account, with no caps and no trial clock. There is no paid tier today.",
+    q: "What is free, and what is Premium?",
+    a: "Budgets, automatic logging from bank SMS, goals, debts and net worth are free, with no trial clock. AlloCat AI is Premium: chat, budget planning, voice log and bill log. Every account can try the AI first, with 5 chat messages, 1 voice log and 1 bill.",
   },
   {
-    q: "Will there be a paid version?",
-    a: "Eventually, yes. Running AlloCat costs money: servers, the AI model, the Play developer account. A Premium tier will come later and add new features on top. Everything you can use today stays free, nothing gets moved behind a paywall.",
+    q: "Can the AI change my budget by itself?",
+    a: "No. It shows you a card with each change, and nothing moves until you tap Apply. You can edit the card first, and undo it afterwards.",
   },
   {
-    q: "Will you add ads or sell my data?",
-    a: "No. There are no ads and no trackers, and your financial data is never sold or shared. Ads would defeat the point of building a calm money app in the first place.",
+    q: "How do AI credits work?",
+    a: "Premium includes 150 credits a month, up to 30 a day. A voice log uses 1, a bill 2, a chat message 3, a budget plan 6 and a bank statement 15. Unused credits don't carry over. If you run low, Premium members can buy extra ones that don't reset monthly.",
   },
   {
-    q: "What is a founding member?",
-    a: "Early users can claim a founding-member spot in the app with one tap. It's free and costs nothing now. When Premium launches, founding members get exclusive founding-member pricing, and we'll let you know the moment it's live. Spots are open for a limited time.",
+    q: "Can I cancel?",
+    a: "Yes, any time in Google Play. Premium stays on until the end of the period you paid for, and your budgets and data stay where they are.",
+  },
+  {
+    q: "I'm a founding member. What do I get?",
+    a: "Half off your first year of Premium: ₹899 for the year, or ₹99 a month for 12 months. The price shows up by itself when you open Premium in the Android app.",
   },
   {
     q: "Is my bank SMS data safe?",
-    a: "It never leaves your phone. AlloCat only receives new incoming messages (it never reads your existing inbox) and parses them on-device. Only the extracted amount, merchant and a hashed duplicate key are synced; the raw message text stays local.",
+    a: "On Android, messages are read on your phone and the text never leaves it. AlloCat only receives new messages, never your existing inbox. The amount, currency, merchant and date sync to your account, with a one-way code that prevents duplicates.",
   },
   {
-    q: "Is AlloCat on iPhone?",
-    a: "Yes, as a web app: open it in Safari and add it to your Home Screen. Hands-free auto-tracking like on Android is what we're bringing to iPhone next. Join the iOS waitlist on the home page and we'll email you once when it's ready.",
+    q: "What if my bank doesn't text me about a payment?",
+    a: "Add it from Home in a few taps, say it with voice log, or upload your bank statement at the end of the month and AlloCat picks up what's missing.",
   },
   {
-    q: "Are there any limits at all?",
-    a: "One practical one: AI chat has a daily message allowance per account, because each message costs real money to run. Everything else in the app is unlimited, and hitting the AI cap doesn't affect anything else.",
+    q: "Do you show ads or sell my data?",
+    a: "No. There are no ads, and your data is never sold or shared with advertisers. We count which features get used, anonymously, and never your amounts or merchants.",
+  },
+  {
+    q: "Does it work on iPhone?",
+    a: "Yes, as a web app: open allocat.xyz in Safari and add it to your Home Screen. Automatic logging from bank SMS is on Android only for now. Join the iOS waitlist and we'll email you when the iPhone app is ready.",
   },
 ];
 
-/** Questions shown on the brief home page; /why-free shows them all. */
-const SHORT = new Set([
-  "Is it really free?",
-  "Is my bank SMS data safe?",
-  "Will there be a paid version?",
-  "What is a founding member?",
-  "Is AlloCat on iPhone?",
-]);
-
-const FaqSection = ({ short = false }: { short?: boolean }) => {
-  const items = short ? faqs.filter((f) => SHORT.has(f.q)) : faqs;
-  const ref = useRef<HTMLElement>(null);
-  useBeat(null, ref);
-
-  return (
-  <section id="faq" ref={ref} className="bg-background py-20 md:py-32">
-    <div className="mx-auto max-w-[820px] px-6 md:px-10 lg:px-16">
-      <motion.div {...fadeUp} className="mb-10 text-center md:mb-14">
-        <h2 className="t-display-lg mb-4 text-balance text-foreground">The obvious questions, answered plainly.</h2>
-      </motion.div>
+/** Home FAQ, as an inset-grouped list with iOS-style disclosure rows. */
+const FaqSection = () => (
+  <section id="faq" className="py-20 md:py-28">
+    <div className="container max-w-[820px]">
+      <h2 className="t-display mb-10 text-balance text-center text-white md:mb-14">Questions, answered plainly.</h2>
 
       <motion.div {...fadeUp}>
-        <Accordion type="single" collapsible className="w-full">
-          {items.map(({ q, a }) => (
-            <AccordionItem key={q} value={q} className="border-border">
-              <AccordionTrigger className="t-heading text-left text-foreground hover:no-underline">
-                {q}
-              </AccordionTrigger>
-              <AccordionContent className="t-body text-muted-foreground">{a}</AccordionContent>
-            </AccordionItem>
+        <AccordionPrimitive.Root type="single" collapsible className="surface overflow-hidden rounded-card">
+          {FAQS.map(({ q, a }, i) => (
+            <AccordionPrimitive.Item key={q} value={q} className={i ? "border-t border-separator" : ""}>
+              <AccordionPrimitive.Header>
+                <AccordionPrimitive.Trigger className="t-headline group flex w-full items-center justify-between gap-4 px-5 py-5 text-left text-foreground transition-colors hover:bg-muted md:px-6">
+                  {q}
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-muted text-muted-foreground transition-transform duration-300 ease-spring group-data-[state=open]:rotate-45 group-data-[state=open]:bg-brand group-data-[state=open]:text-white">
+                    <Plus className="h-4 w-4" strokeWidth={2.5} />
+                  </span>
+                </AccordionPrimitive.Trigger>
+              </AccordionPrimitive.Header>
+              <AccordionPrimitive.Content className="overflow-hidden data-[state=closed]:animate-accordion-up data-[state=open]:animate-accordion-down">
+                <p className="t-subhead px-5 pb-5 pr-14 text-muted-foreground md:px-6">{a}</p>
+              </AccordionPrimitive.Content>
+            </AccordionPrimitive.Item>
           ))}
-        </Accordion>
+        </AccordionPrimitive.Root>
       </motion.div>
     </div>
   </section>
-  );
-};
+);
 
 export default FaqSection;

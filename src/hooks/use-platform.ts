@@ -17,7 +17,7 @@ export function usePlatform(): Platform {
       setPlatform("android");
       return;
     }
-    // iPhone/iPod/iPad — plus iPadOS 13+, which reports a Mac UA but is touch-capable.
+    // iPhone/iPod/iPad, plus iPadOS 13+, which reports a Mac UA but is touch-capable.
     const isIOS =
       /iphone|ipad|ipod/i.test(ua) ||
       (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);

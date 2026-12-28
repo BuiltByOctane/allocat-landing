@@ -10,8 +10,6 @@ import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import { trackPageViewOnce } from "@/lib/track";
 import Index from "./pages/Index.tsx";
-import Story from "./pages/Story.tsx";
-import WhyFree from "./pages/WhyFree.tsx";
 import NotFound from "./pages/NotFound.tsx";
 
 const queryClient = new QueryClient();
@@ -52,8 +50,6 @@ const routes: RouteRecord[] = [
     Component: Layout,
     children: [
       { index: true, Component: Index },
-      { path: "story", Component: Story },
-      { path: "why-free", Component: WhyFree },
       // ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE
       { path: "*", Component: NotFound },
     ],

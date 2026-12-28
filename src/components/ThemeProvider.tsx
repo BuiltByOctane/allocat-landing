@@ -3,19 +3,15 @@ import type { ComponentProps } from "react";
 
 /**
  * App-wide theme provider (light / dark via the `class` strategy).
- *
- * Future extension point — accent system:
- * The app ships 5 accent presets (lime/tangerine/lemon/purple/blue) by toggling
- * a `data-accent` attribute on <html> and overriding --accent-color /
- * --accent-strong / --accent-ink. The landing intentionally ships lime only.
- * To add accents later: persist the choice, set document.documentElement.dataset.accent,
- * and add `[data-accent="..."]` overrides for those three vars in index.css.
+ * Locked to light, like the app by default; dark sections opt in with `.ink` (src/index.css).
+ * Tokens for both themes live in src/index.css and mirror the app's v2 kit.
  */
 export function ThemeProvider({ children, ...props }: ComponentProps<typeof NextThemesProvider>) {
   return (
     <NextThemesProvider
       attribute="class"
-      defaultTheme="dark"
+      defaultTheme="light"
+      forcedTheme="light"
       enableSystem={false}
       disableTransitionOnChange
       {...props}

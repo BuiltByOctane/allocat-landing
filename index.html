@@ -3,50 +3,70 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#efeff0" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0f0f12" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#0455cd" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     <meta name="googlebot" content="index, follow" />
     <meta name="rating" content="general" />
 
-    <!-- No-flash theme: apply persisted next-themes choice before first paint (default dark) -->
+    <!-- <html> is light; dark sections opt in with .ink (src/index.css). The intro below shows once per session. -->
     <script>
-      (function () {
-        try {
-          var t = localStorage.getItem("theme") || "dark";
-          if (t === "system") {
-            t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-          }
-          document.documentElement.classList.add(t);
-          document.documentElement.style.colorScheme = t;
-        } catch (e) {
-          document.documentElement.classList.add("dark");
-        }
-      })();
+      document.documentElement.classList.add("light");
+      document.documentElement.style.colorScheme = "light";
+      try {
+        if (sessionStorage.getItem("allocat-intro")) document.documentElement.classList.add("intro-seen");
+        else sessionStorage.setItem("allocat-intro", "1");
+      } catch (e) {}
     </script>
-    <meta name="keywords" content="allocat, allocat app, budgeting app, personal finance app, expense tracker, automatic expense tracking, upi expense tracker, sms transaction detection, android budget app, net worth tracker, debt tracker, financial goals, multi-currency budget, budget app india" />
+    <!-- Intro: the cat on black, then it eases towards you and dissolves into the page.
+         Pure CSS, so it can never get stuck. The hero's entrance is timed to it in src/index.css. -->
+    <style>
+      #intro {
+        position: fixed; inset: 0; z-index: 100; display: grid; place-content: center; justify-items: center; gap: 16px;
+        background: #000; pointer-events: none;
+        animation: intro-out 0.55s cubic-bezier(0.4, 0, 0.2, 1) 0.9s forwards;
+      }
+      #intro img {
+        width: clamp(84px, 9vw, 120px); height: auto;
+        animation: intro-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) both, intro-near 0.3s ease-in 0.75s forwards;
+      }
+      #intro span {
+        color: #fff; font: 700 30px/1 "Bricolage Grotesque", -apple-system, BlinkMacSystemFont, sans-serif; letter-spacing: -0.03em;
+        animation: intro-word 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both, intro-near 0.3s ease-in 0.75s forwards;
+      }
+      .intro-seen #intro { display: none; }
+      @keyframes intro-in { from { opacity: 0; transform: scale(0.8); } }
+      @keyframes intro-word { from { opacity: 0; transform: translateY(8px); } }
+      @keyframes intro-near { to { opacity: 0; transform: scale(1.2); } }
+      @keyframes intro-out { to { opacity: 0; visibility: hidden; } }
+      @media (prefers-reduced-motion: reduce) {
+        #intro { animation-duration: 0.2s; }
+        #intro img, #intro span { animation: none; }
+      }
+    </style>
+    <meta name="keywords" content="allocat, allocat app, budgeting app, personal finance app, expense tracker, automatic expense tracking, upi expense tracker, sms transaction detection, android budget app, net worth tracker, debt tracker, financial goals, voice expense tracker, bill scanner budget app, bank statement expense tracker, ai budget planner, budget app india" />
     <!-- title, description, canonical, og/twitter title+description+url: per page, src/components/Seo.tsx -->
     <meta name="application-name" content="AlloCat" />
     <meta name="author" content="AlloCat" />
-    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
-    <link rel="apple-touch-icon" href="/allocat.png" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
     <!-- Open Graph -->
     <meta property="og:site_name" content="AlloCat" />
     <meta property="og:type" content="website" />
-    <meta property="og:image" content="https://grow.allocat.xyz/allocat.png" />
+    <meta property="og:image" content="https://grow.allocat.xyz/og-image.jpg?v=4" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="AlloCat personal finance app dashboard" />
+    <meta property="og:image:alt" content="AlloCat, the budget app you can talk to. A spoken spend is filed in the budget, next to the money left to spend and a gold rupee coin." />
     <meta property="og:locale" content="en_IN" />
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:image" content="https://grow.allocat.xyz/allocat.png" />
+    <meta name="twitter:image" content="https://grow.allocat.xyz/og-image.jpg?v=4" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Hanken+Grotesk:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Serif:ital@1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
     <!-- JSON-LD: Organization -->
     <script type="application/ld+json">
@@ -56,7 +76,7 @@
       "name": "AlloCat",
       "alternateName": "Allocat",
       "url": "https://grow.allocat.xyz",
-      "logo": "https://grow.allocat.xyz/allocat.png",
+      "logo": "https://grow.allocat.xyz/icon-512.png",
       "sameAs": [
         "https://grow.allocat.xyz"
       ]
@@ -74,25 +94,24 @@
       "applicationSubCategory": "Personal Finance, Budgeting, Net Worth Tracker",
       "operatingSystem": "Web, Android",
       "url": "https://grow.allocat.xyz",
-      "description": "A free personal finance app. Budget your income at the start of the month, then let AlloCat notice your UPI and card spends automatically from your bank SMS, right on your phone, and help you allocate them. Track debt, net worth and goals too. Completely free, no ads.",
+      "description": "A budget and expense tracker. Plan your month on payday and let AlloCat log UPI and card spends from bank SMS, read on your Android phone. Log cash by voice, bills by photo, and track goals, debts and net worth. Budgeting is free with no ads; AI features are part of AlloCat Premium.",
       "featureList": [
-        "Monthly budgeting: give every rupee a job",
+        "Budget cycles that start on your payday",
         "Automatic UPI and card spend detection from bank SMS (Android, on-device)",
-        "One-tap allocation, with auto-allocation for known merchants",
+        "Remembers merchants and files their spends automatically",
         "Budget low and over-budget alerts",
         "Net worth tracking",
         "Savings goals",
         "Debt and lent-money tracking",
-        "AlloCat AI financial assistant",
+        "AlloCat AI: chat, budget planning, voice log, bill and bank statement log (Premium)",
         "Multi-currency support",
-        "Light & dark themes with accent colors"
+        "Light and dark themes"
       ],
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "INR",
-        "availability": "https://schema.org/InStock"
-      }
+      "offers": [
+        { "@type": "Offer", "name": "Free", "price": "0", "priceCurrency": "INR" },
+        { "@type": "Offer", "name": "Premium, monthly", "price": "199", "priceCurrency": "INR" },
+        { "@type": "Offer", "name": "Premium, yearly", "price": "1799", "priceCurrency": "INR" }
+      ]
     }
     </script>
 
@@ -107,12 +126,13 @@
     </script>
   </head>
   <body>
+    <div id="intro" aria-hidden="true">
+      <img src="/brand/allocat-mark-white.svg" alt="" width="68" height="72" />
+      <span>allocat</span>
+    </div>
     <div id="root"></div>
     <noscript>
-      <h1>AlloCat: Budget Every Rupee, Automatically</h1>
-      <p>AlloCat is a free personal finance app. Budget your income at the start of the month and give every rupee a job. On Android, AlloCat reads transaction SMS on-device and notices your UPI and card spends automatically. Track budgets, debts, goals, net worth and multi-currency money with AI insights. Every feature is free: no plans, no trial, no ads.</p>
-      <p>Visit <a href="https://allocat.xyz">allocat.xyz</a> to start using AlloCat.</p>
-      <p>Features: automatic spend detection from bank SMS (on-device, private), budgeting, expense tracking, debt &amp; lent-money tracking, financial goals, net worth tracker, AI insights, multi-currency, light &amp; dark themes.</p>
+      <p>AlloCat is a budget and expense tracker. The app is at <a href="https://allocat.xyz">allocat.xyz</a> and on Google Play.</p>
     </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>

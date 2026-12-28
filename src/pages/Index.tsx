@@ -1,49 +1,39 @@
-import { useState } from "react";
-import LoadingScreen from "@/components/LoadingScreen";
 import Navbar from "@/components/Navbar";
+import Sky from "@/components/Sky";
 import Seo from "@/components/Seo";
-import HomeHero from "@/components/home/HomeHero";
-import HowItWorks from "@/components/home/HowItWorks";
-import DemoVideo from "@/components/home/DemoVideo";
-import Glimpses from "@/components/home/Glimpses";
-import IosWaitlist from "@/components/home/IosWaitlist";
+import StickyDownload from "@/components/StickyDownload";
+import Story from "@/components/story/Story";
+import Smart from "@/components/home/Smart";
+import Setup from "@/components/home/Setup";
+import Wealth from "@/components/home/Wealth";
+import Pricing from "@/components/home/Pricing";
 import FaqSection from "@/components/FaqSection";
 import Footer from "@/components/Footer";
-import { useHeroReveal } from "@/hooks/useHeroReveal";
 
 /**
- * Home is deliberately brief: what it is, how it works, the demo video, the iOS waitlist, is it safe and free, download.
- * The long-form month story lives at /story and the founder note at /why-free.
+ * One page with one job: understand AlloCat, then download it. The order follows a visitor's
+ * questions: what is it (Story), can I trust an AI with this (Smart), how hard is it (Setup), what else does it do (Wealth), what does it cost.
  */
-const Index = () => {
-  const [isLoading, setIsLoading] = useState(true);
-  const { revealed, reveal } = useHeroReveal();
-
-  const handleLoadComplete = () => {
-    setIsLoading(false);
-    reveal();
-  };
-
-  return (
-    <>
-      <Seo
-        path="/"
-        title="AlloCat: Budget Every Rupee, Automatically"
-        description="AlloCat is a free personal finance app. Budget your income on payday, then let AlloCat notice your UPI and card spends from bank SMS, right on your phone, and help you allocate them. No ads."
-      />
-      {isLoading && <LoadingScreen onComplete={handleLoadComplete} />}
-      <Navbar />
-      <main>
-        <HomeHero revealed={revealed} />
-        <HowItWorks />
-        <DemoVideo />
-        <Glimpses />
-        <IosWaitlist />
-        <FaqSection short />
-      </main>
-      <Footer />
-    </>
-  );
-};
+const Index = () => (
+  <>
+    <Seo
+      path="/"
+      title="AlloCat: the AI budget app you can talk to"
+      description="Say what you spent, snap a bill, or ask if you can afford it. AlloCat AI sorts it into your budget, and bank SMS logs your UPI and card spends. Free to use, no ads."
+    />
+    <Sky />
+    <Navbar />
+    <main>
+      <Story />
+      <Smart />
+      <Setup />
+      <Wealth />
+      <Pricing />
+      <FaqSection />
+    </main>
+    <Footer />
+    <StickyDownload />
+  </>
+);
 
 export default Index;
