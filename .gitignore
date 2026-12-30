@@ -26,3 +26,6 @@ dist-ssr
 
 # local dev/screenshot helpers (may contain test creds)
 scripts/
+
+# local Cloudflare test server
+.wrangler/
