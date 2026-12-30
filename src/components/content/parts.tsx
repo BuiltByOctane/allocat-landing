@@ -1,3 +1,5 @@
+import { PLAY_STORE_URL } from "@/lib/links";
+import { trackClick } from "@/lib/track";
 import type { ReactNode } from "react";
 
 /** A table that scrolls sideways on phones. The first cell of each row is its header. */
@@ -37,7 +39,14 @@ export const Faqs = ({ items }: { items: { q: string; a: ReactNode }[] }) => (
 );
 
 export const Ext = ({ href, children }: { href: string; children: ReactNode }) => (
-  <a href={href} target="_blank" rel="noopener noreferrer">{children}</a>
+  <a
+    href={href}
+    target="_blank"
+    rel="noopener noreferrer"
+    onClick={href === PLAY_STORE_URL ? trackClick("cta_play_click") : undefined}
+  >
+    {children}
+  </a>
 );
 
 export const Sources = ({ items }: { items: { label: string; href: string }[] }) => (

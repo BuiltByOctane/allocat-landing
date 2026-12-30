@@ -12,7 +12,11 @@
  * nothing here may ever delay or block a navigation.
  */
 
-const ENDPOINT = import.meta.env.VITE_TRACK_ENDPOINT as string | undefined;
+// The endpoint is public, so production builds default to it: the deploy's build
+// env was never given VITE_TRACK_ENDPOINT, and tracking was silently off.
+const ENDPOINT =
+  (import.meta.env.VITE_TRACK_ENDPOINT as string | undefined) ||
+  (import.meta.env.PROD ? "https://allocat.xyz/api/track" : undefined);
 
 export type TrackEvent =
   | "page_view"
