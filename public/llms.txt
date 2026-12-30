@@ -1,0 +1,36 @@
+# AlloCat
+
+> AlloCat is a budget and expense tracker app for Android and the web, made in India by Octane Innovations. It logs UPI and card spends from bank SMS (read on the phone, Android only), and its AI logs spends from voice, bill photos and bank statements. Budgeting is free with no ads. AlloCat AI is part of Premium (₹199 a month or ₹1,799 a year in India), with free tries.
+
+Key facts:
+
+- Android app: "AlloCat: Budget & Expenses", package com.octane.allocat. Web app: https://allocat.xyz
+- iPhone: works as a web app. There is no App Store app yet, and no automatic SMS logging.
+- SMS privacy: only new messages are read, on the phone. The message text is never uploaded. No bank login is needed.
+- Voice languages: English, Hindi, Tamil, Telugu, Kannada, Malayalam, Bengali, Marathi, Gujarati, Punjabi
+- Statement import: PDF (including password-protected), CSV or photo. Spends already logged are skipped.
+- Budgets start on the user's payday and use four groups: Needs, Wants, Savings and Other.
+- AlloCat does not hold money, make payments, sell loans or give investment advice.
+- AlloCat is not related to the apps named Alloc, Allocate or Allo.
+
+## Product
+
+- [What is AlloCat?](https://grow.allocat.xyz/about): facts, privacy, who it suits and who it doesn't
+- [Pricing](https://grow.allocat.xyz/pricing.md): free features, Premium prices and AI credits
+- [SMS expense tracker](https://grow.allocat.xyz/sms-expense-tracker): how spends are logged from bank SMS
+- [Voice expense tracker](https://grow.allocat.xyz/voice-expense-tracker): logging spends by speaking
+- [Bank statement expense tracker](https://grow.allocat.xyz/bank-statement-expense-tracker): importing statements and bills
+- [Google Play](https://play.google.com/store/apps/details?id=com.octane.allocat): install the Android app
+
+## Guides
+
+- [Bank SMS alerts under ₹500](https://grow.allocat.xyz/blog/bank-sms-alerts-500-rule): the RBI rule from 1 January 2027, dates by bank, and how to track small spends
+- [How to track UPI expenses](https://grow.allocat.xyz/blog/track-upi-expenses): five methods compared
+- [Budget from your salary day](https://grow.allocat.xyz/blog/budget-from-salary-day): running a budget from payday to payday
+- [Expense tracker apps in India](https://grow.allocat.xyz/blog/best-expense-tracker-apps-india): seven apps compared from their Google Play listings
+- [50/30/20 calculator](https://grow.allocat.xyz/50-30-20-calculator): split an in-hand salary in rupees
+
+## Optional
+
+- [Privacy policy](https://allocat.xyz/legal/privacy-policy)
+- [Terms](https://allocat.xyz/legal/terms)

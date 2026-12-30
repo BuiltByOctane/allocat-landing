@@ -26,10 +26,16 @@ const Sky = () => {
   return (
     <div className="pointer-events-none fixed inset-x-0 top-0 -z-10 h-[100lvh] overflow-hidden bg-[linear-gradient(180deg,#0455cd_0%,#0c6bdc_45%,#1f86ec_100%)]" aria-hidden>
       <motion.div className="absolute -left-[12%] bottom-[-6%] w-[62vh] origin-bottom-left md:-left-[3%] md:w-[max(40vw,72vh)]" style={{ x: leftX, y: rise, scale: grow }}>
-        <img src="/sky/left.webp" alt="" className="cloud-drift block w-full opacity-60" />
+        <picture>
+          <source media="(max-width: 767px)" srcSet="/sky/left-small.webp" />
+          <img src="/sky/left.webp" alt="" className="cloud-drift block w-full opacity-60" />
+        </picture>
       </motion.div>
       <motion.div className="absolute -right-[14%] bottom-[-6%] w-[62vh] origin-bottom-right md:-right-[3%] md:w-[max(40vw,72vh)]" style={{ x: rightX, y: rise, scale: grow }}>
-        <img src="/sky/right.webp" alt="" className="cloud-drift block w-full opacity-60 [animation-delay:-14s]" />
+        <picture>
+          <source media="(max-width: 767px)" srcSet="/sky/right-small.webp" />
+          <img src="/sky/right.webp" alt="" className="cloud-drift block w-full opacity-60 [animation-delay:-14s]" />
+        </picture>
       </motion.div>
       <motion.img src="/sky/floor.webp" alt="" className="absolute bottom-[-17%] opacity-50 left-1/2 -ml-[max(56vw,560px)] w-[max(112vw,1120px)] max-w-none" style={{ y: floorY }} />
       {/* Open sky behind the hero copy, so white text stays readable. */}

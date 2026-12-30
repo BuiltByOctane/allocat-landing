@@ -4,16 +4,14 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#0455cd" />
-    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
-    <meta name="googlebot" content="index, follow" />
     <meta name="rating" content="general" />
 
-    <!-- <html> is light; dark sections opt in with .ink (src/index.css). The intro below shows once per session. -->
+    <!-- <html> is light; dark sections opt in with .ink (src/index.css). The intro below shows once per session, on the home page only: a guide opened from a search should show its text at once. -->
     <script>
       document.documentElement.classList.add("light");
       document.documentElement.style.colorScheme = "light";
       try {
-        if (sessionStorage.getItem("allocat-intro")) document.documentElement.classList.add("intro-seen");
+        if (location.pathname !== "/" || sessionStorage.getItem("allocat-intro")) document.documentElement.classList.add("intro-seen");
         else sessionStorage.setItem("allocat-intro", "1");
       } catch (e) {}
     </script>
@@ -43,8 +41,7 @@
         #intro img, #intro span { animation: none; }
       }
     </style>
-    <meta name="keywords" content="allocat, allocat app, budgeting app, personal finance app, expense tracker, automatic expense tracking, upi expense tracker, sms transaction detection, android budget app, net worth tracker, debt tracker, financial goals, voice expense tracker, bill scanner budget app, bank statement expense tracker, ai budget planner, budget app india" />
-    <!-- title, description, canonical, og/twitter title+description+url: per page, src/components/Seo.tsx -->
+    <!-- title, description, canonical, robots, structured data, og/twitter title+description+url: per page, src/components/Seo.tsx -->
     <meta name="application-name" content="AlloCat" />
     <meta name="author" content="AlloCat" />
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
@@ -53,7 +50,6 @@
 
     <!-- Open Graph -->
     <meta property="og:site_name" content="AlloCat" />
-    <meta property="og:type" content="website" />
     <meta property="og:image" content="https://grow.allocat.xyz/og-image.jpg?v=5" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -66,64 +62,10 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Serif:ital@1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <!-- Loaded without holding up the first paint; text shows in the system font until then. -->
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Serif:ital@1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Serif:ital@1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
 
-    <!-- JSON-LD: Organization -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Organization",
-      "name": "AlloCat",
-      "alternateName": "Allocat",
-      "url": "https://grow.allocat.xyz",
-      "logo": "https://grow.allocat.xyz/icon-512.png",
-      "sameAs": [
-        "https://grow.allocat.xyz"
-      ]
-    }
-    </script>
-
-    <!-- JSON-LD: SoftwareApplication -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "SoftwareApplication",
-      "name": "AlloCat",
-      "alternateName": "Allocat",
-      "applicationCategory": "FinanceApplication",
-      "applicationSubCategory": "Personal Finance, Budgeting, Net Worth Tracker",
-      "operatingSystem": "Web, Android",
-      "url": "https://grow.allocat.xyz",
-      "description": "A budget and expense tracker. Plan your month on payday and let AlloCat log UPI and card spends from bank SMS, read on your Android phone. Log cash by voice, bills by photo, and track goals, debts and net worth. Budgeting is free with no ads; AI features are part of AlloCat Premium.",
-      "featureList": [
-        "Budget cycles that start on your payday",
-        "Automatic UPI and card spend detection from bank SMS (Android, on-device)",
-        "Remembers merchants and files their spends automatically",
-        "Budget low and over-budget alerts",
-        "Net worth tracking",
-        "Savings goals",
-        "Debt and lent-money tracking",
-        "AlloCat AI: chat, budget planning, voice log, bill and bank statement log (Premium)",
-        "Multi-currency support",
-        "Light and dark themes"
-      ],
-      "offers": [
-        { "@type": "Offer", "name": "Free", "price": "0", "priceCurrency": "INR" },
-        { "@type": "Offer", "name": "Premium, monthly", "price": "199", "priceCurrency": "INR" },
-        { "@type": "Offer", "name": "Premium, yearly", "price": "1799", "priceCurrency": "INR" }
-      ]
-    }
-    </script>
-
-    <!-- JSON-LD: WebSite -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "WebSite",
-      "name": "AlloCat",
-      "url": "https://grow.allocat.xyz/"
-    }
-    </script>
   </head>
   <body>
     <div id="intro" aria-hidden="true">

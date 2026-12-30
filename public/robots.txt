@@ -1,16 +1,5 @@
+# Everyone is welcome, AI search and assistants included.
 User-agent: *
-Allow: /
-
-User-agent: Googlebot
-Allow: /
-
-User-agent: Bingbot
-Allow: /
-
-User-agent: Twitterbot
-Allow: /
-
-User-agent: facebookexternalhit
 Allow: /
 
 Sitemap: https://grow.allocat.xyz/sitemap.xml

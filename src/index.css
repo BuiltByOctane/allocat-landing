@@ -436,6 +436,50 @@
   }
 }
 
+/* Reading pages (components/content). */
+.prose-page {
+  font-size: 18px;
+  line-height: 1.6;
+  letter-spacing: -0.01em;
+}
+.prose-page > * + * { margin-top: 1.1em; }
+.prose-page h2 {
+  margin-top: 1.9em;
+  font-size: clamp(26px, 3.4vw, 34px);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.prose-page h3 {
+  margin-top: 1.5em;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+}
+.prose-page h2 + *, .prose-page h3 + * { margin-top: 0.6em; }
+.prose-page > :first-child { margin-top: 0; }
+.prose-page a:not([class]) {
+  color: #0058c4;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.prose-page ul, .prose-page ol { padding-left: 1.3em; }
+.prose-page ul { list-style: disc; }
+.prose-page ol { list-style: decimal; }
+.prose-page li + li { margin-top: 0.45em; }
+.prose-page strong { font-weight: 600; }
+.table-scroll { overflow-x: auto; }
+.table-scroll table { width: 100%; min-width: 560px; border-collapse: collapse; font-size: 16px; line-height: 1.4; }
+.table-scroll th, .table-scroll td {
+  padding: 13px 16px 13px 0;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid rgba(60, 60, 67, 0.16);
+}
+.table-scroll th { font-weight: 600; }
+
 /* Navbar glass. The backdrop is dimmed as well as blurred, so white labels stay readable over white cards. */
 .nav-glass {
   border: 1px solid rgb(255 255 255 / 0.32);

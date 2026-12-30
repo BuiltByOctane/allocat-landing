@@ -1,7 +1,8 @@
-import { useLocation, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { AppStoreButton } from "@/components/DownloadCTA";
 import BrandMark from "@/components/kit/BrandMark";
 import { LOGIN_URL } from "@/lib/links";
+import { PAGES } from "@/lib/site";
 import { trackClick } from "@/lib/track";
 
 const NAV_LINKS = [
@@ -35,6 +36,9 @@ const Navbar = () => {
               {l.label}
             </button>
           ))}
+          <Link to={PAGES.blog.path} className={LINK}>
+            {PAGES.blog.name}
+          </Link>
         </div>
         <div className="flex items-center gap-1">
           <a href={LOGIN_URL} target="_blank" rel="noopener noreferrer" onClick={trackClick("cta_login_click")} className={LINK}>

@@ -122,7 +122,7 @@ const Drift = () => {
           key={i}
           className={cn("drift absolute top-0", side === "left" ? "left-0" : side === "right" ? "right-0" : "left-1/2", size)}
         >
-          <img src={src} alt="" decoding="async" className={cn("block w-full", side ? "aspect-[1100/1460]" : "drift-sway")} style={{ animationDelay: `${-i * 1.7}s` }} />
+          <img {...{ fetchpriority: "low" }} src={src} alt="" decoding="async" className={cn("block w-full", side ? "aspect-[1100/1460]" : "drift-sway")} style={{ animationDelay: `${-i * 1.7}s` }} />
         </div>
       ))}
     </div>

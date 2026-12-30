@@ -2,6 +2,7 @@ import { DownloadCTA, IosWaitlistButton, PlayIcon, PlayQr } from "@/components/D
 import BrandMark from "@/components/kit/BrandMark";
 import { PLAY_STORE_URL, PRIVACY_URL, TERMS_URL } from "@/lib/links";
 import { usePlatform } from "@/hooks/use-platform";
+import { PAGES } from "@/lib/site";
 import { track, trackClick } from "@/lib/track";
 
 const FOOTER_LINKS: Record<string, { label: string; href: string }[]> = {
@@ -11,11 +12,20 @@ const FOOTER_LINKS: Record<string, { label: string; href: string }[]> = {
     { label: "Wealth", href: "/#wealth" },
     { label: "Pricing", href: "/#pricing" },
   ],
-  Get: [
+  Features: [
+    { label: "SMS expense tracker", href: PAGES.sms.path },
+    { label: "Voice expense tracker", href: PAGES.voice.path },
+    { label: "Bank statement reader", href: PAGES.statement.path },
+  ],
+  Guides: [
+    { label: "50/30/20 calculator", href: PAGES.calculator.path },
+    { label: "Track UPI expenses", href: PAGES.trackUpi.path },
+    { label: "All guides", href: PAGES.blog.path },
+  ],
+  AlloCat: [
+    { label: "What is AlloCat?", href: PAGES.about.path },
     { label: "Google Play", href: PLAY_STORE_URL },
     { label: "Web app", href: "https://allocat.xyz" },
-  ],
-  Legal: [
     { label: "Privacy", href: PRIVACY_URL },
     { label: "Terms", href: TERMS_URL },
   ],
@@ -55,7 +65,7 @@ const Footer = () => {
     </div>
 
     <div className="container">
-      <div className="mb-12 grid grid-cols-2 gap-10 md:grid-cols-5">
+      <div className="mb-12 grid grid-cols-2 gap-10 md:grid-cols-6">
         <div className="col-span-2">
           <a href="/" className="mb-4 flex w-fit items-center gap-2 transition-opacity hover:opacity-75">
             <BrandMark tone="white" className="h-8" />
@@ -78,7 +88,7 @@ const Footer = () => {
 
         {Object.entries(FOOTER_LINKS).map(([title, links]) => (
           <div key={title}>
-            <h4 className="t-caption mb-4">{title}</h4>
+            <h3 className="t-caption mb-4">{title}</h3>
             <ul className="space-y-3">
               {links.map((link) => {
                 const external = link.href.startsWith("http");

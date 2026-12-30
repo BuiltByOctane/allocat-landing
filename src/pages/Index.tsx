@@ -8,6 +8,8 @@ import Setup from "@/components/home/Setup";
 import Wealth from "@/components/home/Wealth";
 import Pricing from "@/components/home/Pricing";
 import FaqSection from "@/components/FaqSection";
+import { FAQS } from "@/lib/faqs";
+import { PAGES, appLd, faqLd } from "@/lib/site";
 import Footer from "@/components/Footer";
 
 /**
@@ -16,11 +18,7 @@ import Footer from "@/components/Footer";
  */
 const Index = () => (
   <>
-    <Seo
-      path="/"
-      title="AlloCat: the AI budget app you can talk to"
-      description="Say what you spent, snap a bill, or ask if you can afford it. AlloCat AI sorts it into your budget, and bank SMS logs your UPI and card spends. Free to use, no ads."
-    />
+    <Seo page={PAGES.home} ld={[appLd, faqLd(FAQS)]} />
     <Sky />
     <Navbar />
     <main>
